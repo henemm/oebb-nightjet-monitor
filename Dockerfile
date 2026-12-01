@@ -6,8 +6,8 @@ RUN go mod download
 COPY *.go ./
 RUN CGO_ENABLED=0 go build -o oebb-nightjet-monitor .
 
-FROM alpine:3.20
-RUN apk add --no-cache ca-certificates tzdata
+FROM alpine:3.24
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates tzdata
 WORKDIR /app
 COPY --from=builder /app/oebb-nightjet-monitor .
 ENTRYPOINT ["./oebb-nightjet-monitor", "-config", "/app/config.yaml"]
